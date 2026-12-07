@@ -1,9 +1,9 @@
-/* VoltEdge AI: site content.
+/* Prajana AI: site content.
    Edit SITE for contact details. Add a case study by copying one object in CASES.
    Client names are anonymised on purpose; results are qualitative. */
 
 window.SITE = {
-  name: "VoltEdge AI",
+  name: "Prajana AI",
   domain: "voltedege.ai",
   email: "hello@voltedege.ai",
   whatsapp: "",      // e.g. "919800000000" (country code, no +). Empty hides the WhatsApp button.

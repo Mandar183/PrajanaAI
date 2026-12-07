@@ -1,4 +1,4 @@
-# VoltEdge AI website
+# Prajana AI website
 
 A static website for GitHub Pages. There is no build step: HTML, CSS and JavaScript only.
 
@@ -43,9 +43,9 @@ Double-click `index.html`. Everything works from the file system.
 ```
 git init
 git add .
-git commit -m "VoltEdge AI website"
+git commit -m "Prajana AI website"
 git branch -M main
-git remote add origin https://github.com/YOUR-USER/voltedge-website.git
+git remote add origin https://github.com/YOUR-USER/prajana-ai-website.git
 git push -u origin main
 ```
 
