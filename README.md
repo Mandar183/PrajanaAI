@@ -1,4 +1,4 @@
-# Prajana AI website
+# Prajana AI website 
 
 A static website for GitHub Pages. There is no build step: HTML, CSS and JavaScript only.
 
