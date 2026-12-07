@@ -1,4 +1,4 @@
-# Prajana AI website 
+# Prajana AI website
 
 A static website for GitHub Pages. There is no build step: HTML, CSS and JavaScript only.
 
@@ -12,7 +12,7 @@ A static website for GitHub Pages. There is no build step: HTML, CSS and JavaScr
 | `assets/data.js` | **All content and contact details.** Edit this file to change the site. |
 | `assets/site.css` | Styles |
 | `assets/site.js` | Draws the header, footer, tabs, product screens and case-study pages from `data.js` |
-| `CNAME` | Custom domain for GitHub Pages (`voltedege.ai`) |
+| `CNAME` | Not included yet. Add it only after you buy a domain (one line: the domain name). |
 | `404.html`, `.nojekyll` | GitHub Pages helpers |
 
 ## Before going live
@@ -22,7 +22,7 @@ Open `assets/data.js` and fill in the `SITE` block at the top:
 - `whatsapp`: your number with country code and no `+`, for example `919800000000`. While empty, the WhatsApp buttons stay hidden.
 - `booking`: a Calendly or Google Calendar booking link. While empty, "Book a free audit" opens an email.
 - `email`: check that this mailbox exists on your domain.
-- `domain`: check the spelling. It is also in the `CNAME` file.
+- `domain`: leave empty until you own a domain. The site works at `https://YOUR-USER.github.io/REPO-NAME/` meanwhile.
 
 ## Add or edit a case study
 
@@ -53,7 +53,7 @@ Then on GitHub: **Settings > Pages > Build and deployment > Deploy from a branch
 
 ## Connect the domain
 
-1. On GitHub, **Settings > Pages > Custom domain**: enter the domain from `CNAME` and save.
+1. Buy the domain first. Then on GitHub, **Settings > Pages > Custom domain**: enter it and save.
 2. At your domain registrar, add DNS records:
    - Four `A` records for the root domain (`@`) pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
    - A `CNAME` record for `www` pointing to `YOUR-USER.github.io`.

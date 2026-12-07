@@ -214,7 +214,7 @@ p{margin:0}
 /* case study list */
 .cs-card{text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 .cs-card:hover{border-color:var(--copper);transform:translateY(-2px)}
-.cs-card .ind{font-size:13.5px;font-weight:650;color:var(--copper-2)}
+.cs-card .clabel{font-size:13.5px;font-weight:650;color:var(--copper-2)}
 .cs-card h3{font-size:19px}
 .cs-card .who{font-size:14px;color:var(--muted)}
 .cs-card .more{margin-top:auto;font-weight:650;color:var(--copper-2);font-size:15px}
@@ -268,3 +268,5 @@ p{margin:0}
 @media(max-width:640px){.prow{grid-template-columns:minmax(0,1fr);gap:6px}.prow .pills{grid-column:auto}.prow .more{order:5}}
 .cs-group{padding-top:36px;scroll-margin-top:80px}
 .cs-group+.cs-group{margin-top:48px;border-top:1px solid var(--line)}
+.rgroup{font-family:var(--body);font-size:14px;font-weight:700;color:var(--copper-2);margin:22px 6px 4px;letter-spacing:0}
+.rgroup:first-child{margin-top:0}

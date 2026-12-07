@@ -4,6 +4,8 @@ const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const $ = (s, r = document) => r.querySelector(s);
 const indOf = id => IND.find(i => i.id === id) || { label: id };
 const inInd = id => CASES.filter(c => c.industry === id);
+/* split a list into consecutive sub-groups by c.group (one unnamed group when none is set) */
+const groups = list => list.reduce((acc, c) => { const g = c.group || ""; if (!acc.length || acc[acc.length - 1][0] !== g) acc.push([g, []]); acc[acc.length - 1][1].push(c); return acc; }, []);
 const page = document.body.dataset.page;
 
 const bookHref = S.booking || `mailto:${S.email}?subject=${encodeURIComponent("Free AI workflow audit")}`;
@@ -31,7 +33,7 @@ $("#site-foot").outerHTML = `<footer class="foot"><div class="wrap">
     <p>AI systems built by operators, for Indian hospitals, manufacturers, contractors and traders.</p></div>
   <div><h4>Industries</h4>${IND.map(i => `<a href="case-studies.html#${i.id}">${esc(i.label)}</a>`).join("")}</div>
   <div><h4>Contact</h4><a href="mailto:${esc(S.email)}">${esc(S.email)}</a>${waHref ? `<a href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<a>${esc(S.city)}</a></div>
-  <div class="legal">© ${new Date().getFullYear()} ${esc(S.name)} · ${esc(S.domain)} · Client names are withheld; case studies describe systems we built.</div>
+  <div class="legal">© ${new Date().getFullYear()} ${esc(S.name)} ${S.domain ? "· " + esc(S.domain) + " " : ""}· Client names are withheld; case studies describe systems we built.</div>
 </div></footer>`;
 
 /* shared CTA buttons */
@@ -46,7 +48,7 @@ const screen = c => c.mock ? `<div class="screen" aria-label="Illustrative scree
   <p class="screen-note">Illustrative screen with sample data</p></div>` : "";
 
 const card = c => `<a class="card cs-card" href="case-study.html#${esc(c.slug)}">
-  <span class="ind">${esc(c.product)}</span>
+  <span class="clabel">${esc(c.product)}</span>
   <h3>${esc(c.title)}</h3>
   <p>${esc(c.short || c.summary)}</p>
   <span class="who">Built for ${esc(c.client.charAt(0).toLowerCase() + c.client.slice(1))}</span>
@@ -85,10 +87,11 @@ if (page === "home") {
     return `<section class="ind" id="ind-${i.id}">
       <div class="ind-head"><h3>${esc(i.label)}</h3><p class="muted">${esc(i.blurb)}</p>
         ${f ? screen(f) : ""}
+        ${i.site ? `<a class="link" href="${esc(i.site)}" target="_blank" rel="noopener">${esc(i.siteLabel || i.site)} ↗</a>` : ""}
         <a class="link" href="case-studies.html#${i.id}">${list.length} ${esc(i.label.toLowerCase())} case ${list.length === 1 ? "study" : "studies"} →</a></div>
-      <div class="ind-rows">${list.map(c => `<a class="prow" href="case-study.html#${esc(c.slug)}">
+      <div class="ind-rows">${groups(list).map(([g, items]) => `${g ? `<h4 class="rgroup">${esc(g)}</h4>` : ""}${items.map(c => `<a class="prow" href="case-study.html#${esc(c.slug)}">
         <b>${esc(c.product)}</b><p>${esc(c.short)}</p><span class="more">Case study →</span>
-        ${c.editions ? `<div class="pills">${c.editions.map(e => `<span class="pill">${esc(e)}</span>`).join("")}</div>` : ""}</a>`).join("")}</div>
+        ${c.editions ? `<div class="pills">${c.editions.map(e => `<span class="pill">${esc(e)}</span>`).join("")}</div>` : ""}</a>`).join("")}`).join("")}</div>
     </section>`;
   }).join("");
 }
@@ -99,7 +102,7 @@ if (page === "cases") {
   $("#csJump").innerHTML = IND.map(i => `<a href="#${i.id}">${esc(i.label)} <span>${inInd(i.id).length}</span></a>`).join("");
   $("#csGroups").innerHTML = IND.map(i => `<section class="cs-group" id="${i.id}">
     <div class="sec-head" style="margin-bottom:24px"><div><h2>${esc(i.label)}</h2><p class="muted" style="margin-top:8px">${esc(i.blurb)}</p></div></div>
-    <div class="grid g3">${inInd(i.id).map(card).join("")}</div></section>`).join("");
+    ${groups(inInd(i.id)).map(([g, items]) => `${g ? `<h3 class="rgroup" style="margin:8px 0 14px">${esc(g)}</h3>` : ""}<div class="grid g3" style="margin-bottom:22px">${items.map(card).join("")}</div>`).join("")}</section>`).join("");
   const go = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); };
   go(); addEventListener("load", go);
 }
@@ -125,6 +128,7 @@ if (page === "case") {
       <div class="facts">
         <div><span>Industry</span><b>${esc(ind.label)}</b></div>
         <div><span>Built for</span><b>${esc(c.client)}</b></div>
+        ${c.site ? `<div><span>Product site</span><b><a href="${esc(c.site)}" target="_blank" rel="noopener" style="color:#f0a06b">${esc(c.site.replace(/^https?:\/\//, ""))} ↗</a></b></div>` : ""}
         <div><span>Built with</span><div class="pills" style="margin-top:6px">${c.stack.map(s => `<span class="pill">${esc(s)}</span>`).join("")}</div></div>
       </div></div></section>
     <section class="band"><div class="wrap cs-body">
